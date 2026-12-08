@@ -4,13 +4,17 @@ from playwright.sync_api import sync_playwright, Page, BrowserContext
 
 SAUCEDEMO_URL = os.getenv("SAUCEDEMO_URL", "https://www.saucedemo.com")
 HEADLESS = os.getenv("HEADLESS_BROWSER", "true").lower() == "true"
+PLAYWRIGHT_CHANNEL = os.getenv("PLAYWRIGHT_CHANNEL", "").strip() or None
 SCREENSHOT_DIR = os.getenv("SCREENSHOT_DIR", os.path.join(os.path.dirname(__file__), "..", "reports", "screenshots"))
 
 
 @pytest.fixture(scope="function")
 def page():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=HEADLESS, channel="chrome")
+        launch_kwargs = {"headless": HEADLESS}
+        if PLAYWRIGHT_CHANNEL:
+            launch_kwargs["channel"] = PLAYWRIGHT_CHANNEL
+        browser = p.chromium.launch(**launch_kwargs)
         context = browser.new_context(
             viewport={"width": 1280, "height": 720},
             record_video_dir=None

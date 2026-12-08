@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: ai-quality-engineering-platform
+    env: docker
+    plan: starter
+    healthCheckPath: /_stcore/health
+    disk:
+      name: qa-platform-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: AI_PROVIDER
+        value: groq
+      - key: GROQ_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: SAUCEDEMO_URL
+        value: https://www.saucedemo.com
+      - key: PLATFORM_USERNAME
+        value: admin
+      - key: PLATFORM_PASSWORD
+        sync: false
+      - key: HEADLESS_BROWSER
+        value: "true"
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-4-6
